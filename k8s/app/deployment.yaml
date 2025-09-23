@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-tier
+  namespace: three-tier
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: app-tier
+  template:
+    metadata:
+      labels:
+        app: app-tier
+    spec:
+      containers:
+      - name: app
+        image: your-dockerhub/app-tier:latest
+        ports:
+        - containerPort: 4000
+        envFrom:
+        - configMapRef:
+            name: app-config
+        - secretRef:
+            name: db-secret

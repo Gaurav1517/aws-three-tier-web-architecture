@@ -1,0 +1,11 @@
+# k8s/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: three-tier
+data:
+  DB_HOST: "db-tier"
+  DB_NAME: "webappdb"
+  DB_USER: "gaurav"
+  REACT_APP_API_URL: "http://app-tier:4000/transaction"
